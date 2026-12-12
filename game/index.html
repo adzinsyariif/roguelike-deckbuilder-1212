@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEBOUND — Descent of the Brass Diver</title>
+<meta name="description" content="A roguelike deckbuilder about a brass-helmeted diver salvaging a drowned observatory, one card at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='17' fill='%23e8b34b'/%3E%3Ccircle cx='24' cy='24' r='11' fill='%230d3d57'/%3E%3Cpath d='M15 28c3-3.4 6-3.4 9 0s6 3.4 9 0v4a11 11 0 0 1-18 0z' fill='%2357e6c9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="sea" aria-hidden="true">
+  <canvas id="bubbles"></canvas>
+  <div id="godrays"></div>
+  <div id="seafloor"></div>
+</div>
+
+<main id="stage" aria-label="Tidebound game">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <span id="brand-name">TIDEBOUND</span>
+      <span id="brand-sub">Descent of the Brass Diver</span>
+    </div>
+    <div id="vitals">
+      <div class="vital" id="vital-hp" title="Hull integrity">
+        <span class="vital-icon" data-icon="heart"></span>
+        <span id="hp-text">72 / 72</span>
+        <span id="hp-bar"><span id="hp-fill"></span></span>
+      </div>
+      <div class="vital" id="vital-gold" title="Salvage shells">
+        <span class="vital-icon" data-icon="shell"></span>
+        <span id="gold-text">99</span>
+      </div>
+      <div class="vital" id="vital-depth" title="Depth">
+        <span class="vital-icon" data-icon="anchor"></span>
+        <span id="depth-text">Surface</span>
+      </div>
+    </div>
+    <div id="relic-bar" aria-label="Relics"></div>
+    <nav id="top-actions">
+      <button id="btn-deck" class="top-btn" type="button" title="View your deck (D)">
+        <span data-icon="deck"></span><span id="deck-count">10</span>
+      </button>
+      <button id="btn-help" class="top-btn" type="button" title="How to play (H)"><span data-icon="help"></span></button>
+      <button id="btn-sound" class="top-btn" type="button" title="Sound on/off (M)"><span data-icon="sound"></span></button>
+    </nav>
+  </header>
+
+  <section id="screen" aria-live="polite"></section>
+
+  <div id="overlay" hidden></div>
+  <div id="tooltip" hidden></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
